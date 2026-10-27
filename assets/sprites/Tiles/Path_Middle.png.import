@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh7dvoi3ja1cs"
-path="res://.godot/imported/character-spritesheet.png-012674b28bd0f971e6b2459cf2dfb909.ctex"
+uid="uid://du6312xli8mk3"
+path="res://.godot/imported/Path_Middle.png-e7c56fef0bdc4fe41177d494c23b5257.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/character-spritesheet.png"
-dest_files=["res://.godot/imported/character-spritesheet.png-012674b28bd0f971e6b2459cf2dfb909.ctex"]
+source_file="res://assets/sprites/Tiles/Path_Middle.png"
+dest_files=["res://.godot/imported/Path_Middle.png-e7c56fef0bdc4fe41177d494c23b5257.ctex"]
 
 [params]
 

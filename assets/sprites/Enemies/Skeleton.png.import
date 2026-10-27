@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfsd4p82x83g"
-path="res://.godot/imported/knight.png-7c67c83d34932624952797d9e971a644.ctex"
+uid="uid://dj8ph2yjvtfun"
+path="res://.godot/imported/Skeleton.png-ad08b6b6097cfabb6261dfe02d32d571.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/knight.png"
-dest_files=["res://.godot/imported/knight.png-7c67c83d34932624952797d9e971a644.ctex"]
+source_file="res://assets/sprites/Enemies/Skeleton.png"
+dest_files=["res://.godot/imported/Skeleton.png-ad08b6b6097cfabb6261dfe02d32d571.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtdncmd6dus80"
-path="res://.godot/imported/world_tileset.png-61a32465f33c3d9d3bfecb75b6485009.ctex"
+uid="uid://5lwywp8clpea"
+path="res://.godot/imported/Water_Middle.png-c7937421dd49d832ff5e6d526f4b50fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/world_tileset.png"
-dest_files=["res://.godot/imported/world_tileset.png-61a32465f33c3d9d3bfecb75b6485009.ctex"]
+source_file="res://assets/sprites/Tiles/Water_Middle.png"
+dest_files=["res://.godot/imported/Water_Middle.png-c7937421dd49d832ff5e6d526f4b50fb.ctex"]
 
 [params]
 

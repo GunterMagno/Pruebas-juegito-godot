@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cliopbcgorq1h"
-path="res://.godot/imported/slime_green.png-f6349164bf3a0f5189bb927b97af9c58.ctex"
+uid="uid://dg5y5s5qe4fjs"
+path="res://.godot/imported/Beach_Tile.png-05e734baff677aa1bbdba0aa538178e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/slime_green.png"
-dest_files=["res://.godot/imported/slime_green.png-f6349164bf3a0f5189bb927b97af9c58.ctex"]
+source_file="res://assets/sprites/Tiles/Beach_Tile.png"
+dest_files=["res://.godot/imported/Beach_Tile.png-05e734baff677aa1bbdba0aa538178e8.ctex"]
 
 [params]
 

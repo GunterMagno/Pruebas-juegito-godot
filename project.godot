@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Pruebas-juegito-godot"
-run/main_scene="uid://6sg06usy80gh"
+run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 

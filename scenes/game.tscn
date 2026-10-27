@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bag80wu5pq012"]
+
+[ext_resource type="PackedScene" uid="uid://oro7likq2b7j" path="res://scenes/player.tscn" id="1_uwrxv"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
+distance = -76.0
+
+[node name="Game" type="Node2D" unique_id=1009110111]
+
+[node name="Player" parent="." unique_id=446397703 instance=ExtResource("1_uwrxv")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2102952101]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=539422160]
+shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="Fondo" type="TileMapLayer" parent="." unique_id=59104591]

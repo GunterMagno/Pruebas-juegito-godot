@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6ffr11p8n2k"
-path="res://.godot/imported/fruit.png-3735163b668af10c2b35b52cba81b68a.ctex"
+uid="uid://brqrnoictqci"
+path="res://.godot/imported/Oak_Tree_Small.png-687126afc8144a1f342a0dc4ffd96f26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/fruit.png"
-dest_files=["res://.godot/imported/fruit.png-3735163b668af10c2b35b52cba81b68a.ctex"]
+source_file="res://assets/sprites/Outdoor decoration/Oak_Tree_Small.png"
+dest_files=["res://.godot/imported/Oak_Tree_Small.png-687126afc8144a1f342a0dc4ffd96f26.ctex"]
 
 [params]
 
