@@ -1,9 +1,32 @@
-[gd_scene format=3 uid="uid://bag80wu5pq012"]
+[gd_scene format=4 uid="uid://bag80wu5pq012"]
 
 [ext_resource type="PackedScene" uid="uid://oro7likq2b7j" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://bjm1j24gs745" path="res://assets/sprites/Tiles/Path_Tile.png" id="2_yqjtg"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 distance = -76.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
+texture = ExtResource("2_yqjtg")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_10mx1"]
+sources/1 = SubResource("TileSetAtlasSource_lnu2h")
 
 [node name="Game" type="Node2D" unique_id=1009110111]
 
@@ -15,3 +38,5 @@ distance = -76.0
 shape = SubResource("WorldBoundaryShape2D_g4v7s")
 
 [node name="Fondo" type="TileMapLayer" parent="." unique_id=59104591]
+tile_map_data = PackedByteArray("AAAFAAEAAQAAAAEAAAAEAAEAAQAAAAEAAAAEAAIAAQAAAAEAAAADAAIAAQAAAAEAAAACAAIAAQAAAAEAAAABAAIAAQAAAAEAAAAAAAIAAQAAAAEAAAD//wMAAQAAAAEAAAD+/wMAAQAAAAEAAAD9/wMAAQAAAAEAAAD8/wMAAQAAAAEAAAD7/wMAAQAAAAEAAAD6/wMAAQAAAAEAAAD5/wMAAQAAAAEAAAD4/wMAAQAAAAEAAAD3/wQAAQAAAAEAAAD2/wQAAQAAAAEAAAD1/wQAAQAAAAEAAAD0/wQAAQAAAAEAAADz/wQAAQAAAAEAAADy/wQAAQAAAAEAAADx/wQAAQAAAAEAAADw/wQAAQAAAAEAAADv/wQAAQAAAAEAAADu/wQAAQAAAAEAAAD8/wQAAQABAAEAAAD9/wUAAQABAAEAAAD+/wUAAQABAAEAAAD//wUAAQABAAEAAAAAAAUAAQABAAEAAAAAAAYAAQABAAEAAAABAAYAAQABAAEAAAACAAYAAQABAAEAAAADAAYAAQABAAEAAAAEAAcAAQABAAEAAAAFAAcAAQABAAEAAAAGAAcAAQABAAEAAAAHAAcAAQABAAEAAAAHAAgAAQABAAEAAAAIAAgAAQABAAEAAAAJAAgAAQABAAEAAAAKAAkAAQABAAEAAAALAAkAAQABAAEAAAAMAAkAAQABAAEAAAAMAAoAAQABAAEAAAA=")
+tile_set = SubResource("TileSet_10mx1")
