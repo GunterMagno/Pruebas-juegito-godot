@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 
 	# Logica de ataque
 	if Input.is_action_pressed("attack"):
-		
+		 
 		if can_attack:
 			can_attack = false
 			cooldown_timer.start()
