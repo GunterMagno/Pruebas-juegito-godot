@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://oro7likq2b7j"]
 
 [ext_resource type="Texture2D" uid="uid://dh7dvoi3ja1cs" path="res://assets/character-spritesheet.png" id="1_3vyb7"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
-
+[ext_resource type="Script" uid="uid://c7podgsfagwnq" path="res://scripts/player.gd" id="2_player"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -1110,12 +1109,148 @@ _data = {
 &"walk_west": SubResource("Animation_0yhus")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g2els"]
+animation = &"idle_east"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qhqgy"]
+nodes/output/position = Vector2(900, 140)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_g2els")
+nodes/Animation/position = Vector2(562, 207)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dqkch"]
+animation = &"idle_north"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qlg0r"]
+nodes/output/position = Vector2(760, 200)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_dqkch")
+nodes/Animation/position = Vector2(495, 193)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
+animation = &"idle_south"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fjrip"]
+nodes/output/position = Vector2(860, 160)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_tuyoq")
+nodes/Animation/position = Vector2(576, 173)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_smehm"]
+animation = &"idle_west"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ur7pv"]
+nodes/output/position = Vector2(940, 220)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_smehm")
+nodes/Animation/position = Vector2(614, 245)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y4r1p"]
+animation = &"walk_east"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_d2wvv"]
+nodes/output/position = Vector2(680, 200)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_y4r1p")
+nodes/Animation/position = Vector2(340, 160)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3v2ag"]
+animation = &"walk_north"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jej6c"]
+graph_offset = Vector2(-538, -21)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_3v2ag")
+nodes/Animation/position = Vector2(40, 120)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f1ej7"]
+animation = &"walk_south"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_oprun"]
+nodes/output/position = Vector2(920, 160)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_f1ej7")
+nodes/Animation/position = Vector2(732, 170)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a8ls1"]
+animation = &"walk_west"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qfm1y"]
+nodes/output/position = Vector2(700, 160)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_a8ls1")
+nodes/Animation/position = Vector2(482, 147)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fulsm"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4r5pv"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60mlk"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4ail"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a38lo"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ni07"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l71n6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ke2ow"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ujl30"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_31cv2"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pf23h"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dt7fs"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wqfne"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wnwbv"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gl8cc"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_487ah"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_md1ol"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bj30b"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jc3p3"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hax0n"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t4otl"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g4v7s"]
+states/Start/position = Vector2(-240, 159)
+states/idle_east/node = SubResource("AnimationNodeBlendTree_qhqgy")
+states/idle_east/position = Vector2(119, 159)
+states/idle_north/node = SubResource("AnimationNodeBlendTree_qlg0r")
+states/idle_north/position = Vector2(-52, 49)
+states/idle_south/node = SubResource("AnimationNodeBlendTree_fjrip")
+states/idle_south/position = Vector2(-52, 159)
+states/idle_west/node = SubResource("AnimationNodeBlendTree_ur7pv")
+states/idle_west/position = Vector2(119, 49)
+states/walk_east/node = SubResource("AnimationNodeBlendTree_d2wvv")
+states/walk_east/position = Vector2(310, 159)
+states/walk_north/node = SubResource("AnimationNodeBlendTree_jej6c")
+states/walk_north/position = Vector2(-52, -93)
+states/walk_south/node = SubResource("AnimationNodeBlendTree_oprun")
+states/walk_south/position = Vector2(-52, 319)
+states/walk_west/node = SubResource("AnimationNodeBlendTree_qfm1y")
+states/walk_west/position = Vector2(310, 49)
+transitions = ["Start", "idle_south", SubResource("AnimationNodeStateMachineTransition_fulsm"), "idle_south", "walk_south", SubResource("AnimationNodeStateMachineTransition_4r5pv"), "idle_south", "idle_north", SubResource("AnimationNodeStateMachineTransition_60mlk"), "idle_north", "idle_south", SubResource("AnimationNodeStateMachineTransition_i4ail"), "idle_north", "walk_north", SubResource("AnimationNodeStateMachineTransition_a38lo"), "walk_north", "idle_north", SubResource("AnimationNodeStateMachineTransition_4ni07"), "walk_south", "idle_south", SubResource("AnimationNodeStateMachineTransition_l71n6"), "idle_south", "idle_east", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "idle_east", "idle_south", SubResource("AnimationNodeStateMachineTransition_ujl30"), "idle_west", "idle_east", SubResource("AnimationNodeStateMachineTransition_31cv2"), "idle_east", "idle_west", SubResource("AnimationNodeStateMachineTransition_pf23h"), "idle_west", "idle_north", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "idle_north", "idle_west", SubResource("AnimationNodeStateMachineTransition_wqfne"), "idle_east", "walk_east", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "walk_east", "idle_east", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "idle_west", "walk_west", SubResource("AnimationNodeStateMachineTransition_487ah"), "walk_west", "idle_west", SubResource("AnimationNodeStateMachineTransition_md1ol"), "idle_north", "idle_east", SubResource("AnimationNodeStateMachineTransition_bj30b"), "idle_east", "idle_north", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "idle_south", "idle_west", SubResource("AnimationNodeStateMachineTransition_hax0n"), "idle_west", "idle_south", SubResource("AnimationNodeStateMachineTransition_t4otl")]
+graph_offset = Vector2(-953, 77)
+
 [node name="Player" type="CharacterBody2D" unique_id=446397703]
 script = ExtResource("2_player")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=154837947]
 sprite_frames = SubResource("SpriteFrames_jyaov")
-animation = &"idle_east"
+animation = &"idle_south"
 autoplay = "idle_south"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1887934841]
@@ -1124,5 +1259,9 @@ shape = SubResource("CapsuleShape2D_uwrxv")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=630345083]
 libraries/ = SubResource("AnimationLibrary_g2els")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=635984727]
+tree_root = SubResource("AnimationNodeStateMachine_g4v7s")
+anim_player = NodePath("../AnimationPlayer")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=552106822]
