@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bag80wu5pq012"]
 
 [ext_resource type="PackedScene" uid="uid://oro7likq2b7j" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://b2gbjat38mxey" path="res://scenes/enemy.tscn" id="1_vtaks"]
 [ext_resource type="Texture2D" uid="uid://dg5y5s5qe4fjs" path="res://assets/sprites/Tiles/Beach_Tile.png" id="2_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://bjm1j24gs745" path="res://assets/sprites/Tiles/Path_Tile.png" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://xc5al1w8lh2n" path="res://assets/sprites/Tiles/Cliff_Tile.png" id="4_vtaks"]
@@ -131,9 +132,14 @@ sources/6 = SubResource("TileSetAtlasSource_5newe")
 sources/7 = SubResource("TileSetAtlasSource_37s47")
 
 [node name="Game" type="Node2D" unique_id=1009110111]
+position = Vector2(-2, 0)
 metadata/_edit_horizontal_guides_ = [-1757.0]
 
+[node name="Enemy" parent="." unique_id=1956053710 instance=ExtResource("1_vtaks")]
+position = Vector2(-153, -4)
+
 [node name="Player" parent="." unique_id=446397703 instance=ExtResource("1_uwrxv")]
+position = Vector2(63, 0)
 
 [node name="Fondo" type="TileMapLayer" parent="." unique_id=59104591]
 z_index = -1
