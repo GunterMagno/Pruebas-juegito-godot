@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed = 300.0
-@export var damage = 20.0
+@export var damage = 50.0
 @export var health = 100.0
 
 @onready var animation_tree_character: AnimationTree = $AnimationTree
@@ -81,8 +81,7 @@ func _physics_process(delta: float) -> void:
 				var collider = ray_cast_2d.get_collider()
 				var col_point = ray_cast_2d.get_collision_point()
 				var local_col_point = to_local(col_point) # col point viene en parametros globales por eso se pasa a local
-				print(collider)
-				damage_manager.take_damage(collider, damage)
+				damage_manager.do_damage(collider, damage)
 
 
 func _on_cooldown_timer_timeout() -> void:

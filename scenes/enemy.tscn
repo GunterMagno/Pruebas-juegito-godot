@@ -22,6 +22,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_md0e3"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4ra3w"]
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1956053710]
 script = ExtResource("1_md0e3")
 
@@ -32,3 +36,19 @@ shape = SubResource("CapsuleShape2D_g2els")
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle_south"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=738461754]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1891638331]
+tree_root = SubResource("AnimationNodeStateMachine_md0e3")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1211848945]
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="RayCast2D" unique_id=1089385972]
+
+[node name="AnimationTree" type="AnimationTree" parent="RayCast2D" unique_id=1802040364]
+tree_root = SubResource("AnimationNodeStateMachine_4ra3w")
+anim_player = NodePath("../AnimationPlayer2")
+
+[node name="SpriteAtaque" type="AnimatedSprite2D" parent="RayCast2D" unique_id=560453113]

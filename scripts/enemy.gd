@@ -1,25 +1,82 @@
 extends CharacterBody2D
 
+@export var speed = 300.0
+@export var damage = 20.0
+@export var health = 100.0
+@export var dead: bool = false
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+@onready var animation_tree_character: AnimationTree = $AnimationTree
+var state_machine_character
+
+@onready var animation_tree_attack: AnimationTree = $RayCast2D/AnimationTree
+var state_machine_attack
+@onready var sprite_ataque: AnimatedSprite2D = $RayCast2D/SpriteAtaque
 
 
+# @onready var cooldown_timer: Timer = $CooldownTimer
+@onready var ray_cast_2d: RayCast2D = $RayCast2D
+var can_attack: bool = true
+@export var ray_length = 120
+
+@onready var damage_manager: DamageManager = $"/root/DamageManager"
+
+func _ready() -> void:
+	'''
+		state_machine_character = animation_tree_character["parameters/playback"]
+		state_machine_attack = animation_tree_attack["parameters/playback"]
+		state_machine_attack.travel("idle")
+		sprite_ataque.top_level = true
+	'''
+	
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	
+	if dead != true and health <= 0:
+		print("El enemigo está muerto")
+		dead = true
+	'''
+	# Logica de movimiento
+	var direction := Vector2(0,0) #Como hago que se mueva el??
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
+	if direction != Vector2.ZERO:
+		velocity = direction.normalized() * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity = Vector2.ZERO
 
 	move_and_slide()
+
+	# Logica de cambio de animaciones
+	
+	state_machine_character.travel("walk_south")
+	state_machine_character.travel("walk_north")
+	state_machine_character.travel("walk_west")
+	state_machine_character.travel("walk_east")
+	
+	state_machine_character.travel("idle_south")
+	state_machine_character.travel("idle_north")
+	state_machine_character.travel("idle_west")
+	state_machine_character.travel("idle_east")
+
+
+	if can_attack:
+		sprite_ataque.global_position = ray_cast_2d.global_position
+		sprite_ataque.global_position = to_global(ray_cast_2d.target_position / 2.0)
+
+	# Logica de ataque
+	if Input.is_action_pressed("attack"):
+		 
+		if can_attack:
+			can_attack = false
+			cooldown_timer.start()
+			print("Funciona")
+			state_machine_attack.travel("attack")
+			if ray_cast_2d.is_colliding():
+				var collider = ray_cast_2d.get_collider()
+				var col_point = ray_cast_2d.get_collision_point()
+				var local_col_point = to_local(col_point) # col point viene en parametros globales por eso se pasa a local
+				damage_manager.do_damage(collider, damage)
+	'''
+'''
+func _on_cooldown_timer_timeout() -> void:
+	can_attack = true
+	state_machine_attack.travel("idle")
+'''

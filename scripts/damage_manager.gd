@@ -11,17 +11,13 @@ func _process(delta: float) -> void:
 	pass
 
 
-func take_target_health(target: Object):
-	if target.is_class("Enemy"):
-		if target.get("health"):
-			return target.health
+func do_damage(target: Object, damage: float) -> Variant:
+	if target.health != null and target.dead != true:
+		print("La vida antes:", target.health)
+		target.health -= damage
+		print("La vida despues: ", target.health)
+	elif target.dead == true:
+		print("El enemigo esta muerto")
 	else:
-		return null
-
-func do_damage(target: Object, damage: float) -> float:
-	var health = take_target_health(target)
-	if health != null:
-		health -= damage
-	else:
-		print("no se le puede hacer daño, no tiene vida")
-	return health
+		print("No se le puede hacer daño, no tiene vida")
+	return target.health
