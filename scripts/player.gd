@@ -19,6 +19,9 @@ var can_attack: bool = true
 @export var ray_length = 120
 
 @onready var damage_manager: DamageManager = $"/root/DamageManager"
+@onready var area_2d: Area2D = $Area2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
 
 func _ready() -> void:
 		state_machine_character = animation_tree_character["parameters/playback"]
@@ -31,6 +34,11 @@ func _physics_process(delta: float) -> void:
 	if dead != true and health <= 0:
 		print("Has muerto")
 		dead = true
+	elif dead == true:
+		speed = 0
+		can_attack = false
+	
+		
 	# Raycast se mueve con el raton, con una longitud fija
 	var mouse_direction = ray_cast_2d.get_local_mouse_position().normalized()
 	ray_cast_2d.target_position = mouse_direction * ray_length
@@ -87,6 +95,13 @@ func _physics_process(delta: float) -> void:
 				var local_col_point = to_local(col_point) # col point viene en parametros globales por eso se pasa a local
 				damage_manager.do_damage(collider, damage)
 
+func visual_get_hit():
+	#Logica de cambiar shader para decir que te han dado un hit
+	var material_shader = animated_sprite_2d.material
+	if material_shader is ShaderMaterial:
+		var tween = create_tween()
+		material_shader.set_shader_parameter("flash_modifier", 1.0)
+		tween.tween_property(material_shader, "shader_parameter/flash_modifier", 0.0, 0.15)
 
 func _on_cooldown_timer_timeout() -> void:
 	can_attack = true

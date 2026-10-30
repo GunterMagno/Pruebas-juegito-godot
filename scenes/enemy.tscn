@@ -2,10 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://b1sqwj0bcvc5u" path="res://assets/enemy-sprites.png" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://cxpqcor7ad04d" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Shader" uid="uid://c81aac5x1rwcg" path="res://shaders/enemy.gdshader" id="2_4ra3w"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
-radius = 18.0
-height = 54.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 25.0
+height = 60.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
+shader = ExtResource("2_4ra3w")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
 atlas = ExtResource("1_7p1mj")
@@ -24,15 +30,24 @@ animations = [{
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_md0e3"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 17.0
+height = 56.0
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4ra3w"]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1956053710]
 script = ExtResource("1_md0e3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=811174322]
-shape = SubResource("CapsuleShape2D_g2els")
+[node name="Area2D" type="Area2D" parent="." unique_id=108961112]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1158762283]
+shape = SubResource("CapsuleShape2D_g4v7s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2145633956]
+material = SubResource("ShaderMaterial_dqkch")
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle_south"
@@ -43,6 +58,9 @@ animation = &"idle_south"
 tree_root = SubResource("AnimationNodeStateMachine_md0e3")
 anim_player = NodePath("../AnimationPlayer")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803838616]
+shape = SubResource("CapsuleShape2D_g2els")
+
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1211848945]
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="RayCast2D" unique_id=1089385972]
@@ -52,3 +70,5 @@ tree_root = SubResource("AnimationNodeStateMachine_4ra3w")
 anim_player = NodePath("../AnimationPlayer2")
 
 [node name="SpriteAtaque" type="AnimatedSprite2D" parent="RayCast2D" unique_id=560453113]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

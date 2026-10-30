@@ -15,6 +15,8 @@ func do_damage(target: Object, damage: float) -> Variant:
 	if target.health != null and target.dead != true:
 		print("La vida antes:", target.health)
 		target.health -= damage
+		if target.has_method("visual_get_hit"):
+			target.visual_get_hit()
 		print("La vida despues: ", target.health)
 	elif target.dead == true:
 		print("El enemigo esta muerto")
