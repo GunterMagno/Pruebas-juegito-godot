@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var speed = 300.0
 @export var damage = 50.0
 @export var health = 100.0
+@export var dead: bool = false
 
 @onready var animation_tree_character: AnimationTree = $AnimationTree
 var state_machine_character
@@ -27,6 +28,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
+	if dead != true and health <= 0:
+		print("Has muerto")
+		dead = true
 	# Raycast se mueve con el raton, con una longitud fija
 	var mouse_direction = ray_cast_2d.get_local_mouse_position().normalized()
 	ray_cast_2d.target_position = mouse_direction * ray_length
