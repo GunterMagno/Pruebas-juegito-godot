@@ -12,18 +12,16 @@ var state_machine_character
 var state_machine_attack
 @onready var sprite_ataque: AnimatedSprite2D = $RayCast2D/SpriteAtaque
 
-
 @onready var cooldown_timer: Timer = $CooldownTimer
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 var can_attack: bool = true
 @export var ray_length = 120
 
 @onready var damage_manager: DamageManager = $"/root/DamageManager"
-@onready var area_2d: Area2D = $Area2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-
 func _ready() -> void:
+		add_to_group("player")
 		state_machine_character = animation_tree_character["parameters/playback"]
 		state_machine_attack = animation_tree_attack["parameters/playback"]
 		state_machine_attack.travel("idle")
@@ -38,7 +36,6 @@ func _physics_process(delta: float) -> void:
 		speed = 0
 		can_attack = false
 	
-		
 	# Raycast se mueve con el raton, con una longitud fija
 	var mouse_direction = ray_cast_2d.get_local_mouse_position().normalized()
 	ray_cast_2d.target_position = mouse_direction * ray_length
@@ -75,7 +72,6 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_released("ui_right"):
 		state_machine_character.travel("idle_east")
 
-
 	if can_attack:
 		sprite_ataque.global_position = ray_cast_2d.global_position
 		sprite_ataque.rotation = mouse_direction.angle()
@@ -87,16 +83,13 @@ func _physics_process(delta: float) -> void:
 		if can_attack:
 			can_attack = false
 			cooldown_timer.start()
-			print("Funciona")
 			state_machine_attack.travel("attack")
 			if ray_cast_2d.is_colliding():
 				var collider = ray_cast_2d.get_collider()
-				var col_point = ray_cast_2d.get_collision_point()
-				var local_col_point = to_local(col_point) # col point viene en parametros globales por eso se pasa a local
 				damage_manager.do_damage(collider, damage)
 
 func visual_get_hit():
-	#Logica de cambiar shader para decir que te han dado un hit
+	# Flash blanco al recibir daño
 	var material_shader = animated_sprite_2d.material
 	if material_shader is ShaderMaterial:
 		var tween = create_tween()
