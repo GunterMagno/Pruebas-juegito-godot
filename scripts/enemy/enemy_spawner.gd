@@ -71,7 +71,31 @@ func _find_spawn_position() -> Vector2:
 		var distance := sqrt(_rng.randf()) * spawn_radius
 		candidate = global_position + Vector2(cos(angle), sin(angle)) * distance
 		params.position = candidate
-		if space.intersect_point(params, 1).is_empty():
+		if space.intersect_point(params, 1).is_empty() and _is_valid_spawn_position(candidate):
 			return candidate
 
-	return candidate
+	# Si no encuentra un punto válido, usa la posición del spawner (siempre en tierra)
+	return global_position
+
+func _is_valid_spawn_position(pos: Vector2) -> bool:
+	# Comprueba el centro y los bordes del enemigo para no aparecer en agua.
+	for offset in [Vector2.ZERO, Vector2(16, 0), Vector2(-16, 0), Vector2(0, 16), Vector2(0, -16)]:
+		if _is_water_or_empty(pos + offset):
+			return false
+	return true
+
+func _is_water_or_empty(pos: Vector2) -> bool:
+	var tilemap := get_tree().root.find_child("Fondo", true, false) as TileMapLayer
+	if tilemap == null or tilemap.tile_set == null:
+		return false
+
+	var cell := tilemap.local_to_map(tilemap.to_local(pos))
+	var source_id := tilemap.get_cell_source_id(cell)
+	if source_id == -1:
+		return true
+
+	var source := tilemap.tile_set.get_source(source_id) as TileSetAtlasSource
+	if source == null or source.texture == null:
+		return false
+
+	return source.texture.resource_path.to_lower().contains("water")

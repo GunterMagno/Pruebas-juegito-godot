@@ -113,7 +113,11 @@ func visual_get_hit() -> void:
 	var mat = sprite.material
 	if mat is ShaderMaterial:
 		var tween = create_tween()
-		mat.set_shader_parameter("flash_modifier", 1.0)
+		if health <= 0.0:
+			mat.set_shader_parameter("flash_modifier", 1.0)
+		else:
+			tween.tween_interval(0.3)
+			tween.tween_callback(func(): mat.set_shader_parameter("flash_modifier", 1.0))
 		tween.tween_property(mat, "shader_parameter/flash_modifier", 0.0, 0.15)
 
 # El enemigo toca al player (señal del Area2D)
