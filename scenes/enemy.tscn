@@ -2,6 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://b1sqwj0bcvc5u" path="res://assets/enemy-sprites.png" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://pa0yvrf616ds" path="res://scripts/enemy/enemy.gd" id="2_enemy"]
+[ext_resource type="Shader" uid="uid://c81aac5x1rwcg" path="res://shaders/enemy.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_enemy"]
+resource_local_to_scene = true
+shader = ExtResource("3_shader")
+shader_parameter/flash_color = Color(1, 0, 0, 1)
+shader_parameter/flash_modifier = 0.0
+shader_parameter/desaturate = 0.0
+shader_parameter/death_darkness = 0.35
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
 radius = 18.0
@@ -341,6 +350,7 @@ script = ExtResource("2_enemy")
 shape = SubResource("CapsuleShape2D_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2145633956]
+material = SubResource("ShaderMaterial_enemy")
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle_south"

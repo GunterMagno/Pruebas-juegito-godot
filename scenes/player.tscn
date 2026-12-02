@@ -6,9 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://cnocrgmxuf3c3" path="res://assets/sprites/Wind Effect 01/Wind Breath.png" id="3_qhqgy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qlg0r"]
+resource_local_to_scene = true
 shader = ExtResource("2_dqkch")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_modifier = 0.0
+shader_parameter/desaturate = 0.0
+shader_parameter/death_darkness = 0.35
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -1476,7 +1479,7 @@ anim_player = NodePath("../AnimationPlayer")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=552106822]
 
 [node name="CooldownTimer" type="Timer" parent="." unique_id=579136066]
-wait_time = 3.0
+wait_time = 0.5
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1372520393]
 target_position = Vector2(0, 120)
@@ -1485,7 +1488,7 @@ target_position = Vector2(0, 120)
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_yf5fn")
 anim_player = NodePath("../AnimationPlayer2")
-parameters/attack/TimeScale/scale = 1.5
+parameters/attack/TimeScale/scale = 2.5
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="RayCast2D" unique_id=1944639054]
 root_node = NodePath("../..")
